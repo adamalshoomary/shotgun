@@ -2,10 +2,10 @@
 
 User and problem: {{WHO_NEEDS_WHAT_AND_WHY}}
 Successful outcome: {{OBSERVABLE_USER_RESULT}}
-Hard constraints: {{ACTUAL_CONSTRAINTS}}
+Rules that decide the result: {{EACH_BINDING_RULE_WITH_ITS_SOURCE_FILE_AND_LINE_OR_TIMESTAMP}}
 Non-goals: {{EXPLICIT_EXCLUSIONS}}
 Unvalidated assumptions: {{WHAT_NEEDS_EVIDENCE}}
+Decided: {{EACH_LASTING_DECISION_OR_REJECTED_IDEA_WITH_DATE_AND_REASON_OR_NONE_YET}}
 
-Describe outcomes for the user, and leave the architecture open until it is tested.
+Describe outcomes for the user, and leave the method open until it is tested.
 Match every advertised claim to evidence. State completeness and release requirements.
-Record each scope change in this file or the queue.

@@ -2,9 +2,9 @@
 
 # shotgun
 
-**Any coding agent picks up where the last one stopped.**
+**Your agent interviews you, plans the project, and proves every item done.**
 
-Four plain files in your project hold the plan, the progress and the rules.
+Start a new project or bring one you've begun. The agent asks round after round of questions, with follow-ups, until nothing is left to guess. Then it works through the plan one item at a time and shows proof before it moves on. Any agent, in any new chat, picks up where the last one stopped.
 
 [![Release](https://img.shields.io/github/v/release/adamalshoomary/shotgun?label=release&color=2f6b4f)](https://github.com/adamalshoomary/shotgun/releases/latest)
 [![Tests](https://img.shields.io/github/actions/workflow/status/adamalshoomary/shotgun/test.yml?label=tests)](https://github.com/adamalshoomary/shotgun/actions/workflows/test.yml)
@@ -73,16 +73,18 @@ The agent asks you about the project in a few rounds, then writes the four files
 /shotgun continue
 ```
 
-The agent reads the four files, finishes any task it left half done, and explains the next task before it starts. In Codex, type `$shotgun` in place of `/shotgun`.
+The agent reads the four files, finishes any task it left half done, and explains the next task. It waits for your go before it starts. In Codex, type `$shotgun` in place of `/shotgun`.
 
 Other commands:
 
-- `/shotgun status` shows what is in progress, what is next and what is blocked.
+- `/shotgun save` writes down where the agent stopped, so a new chat continues from there.
+- `/shotgun finish` archives a finished round of work, such as a submitted assessment. The next chat starts on the next round.
+- `/shotgun status` shows on one screen what waits on you, what finished last session and what is still open. Ask "what is left?" in any chat for the same list.
 - `/shotgun update` installs a newer shotgun and adds anything new to your project's files. It asks before it changes anything.
 
 ## Limits
 
-- The four files stay out of your published repository by default. They reach your other computers only by iCloud, Dropbox or whatever syncs the folder.
+- With git, the four files stay out of your published repository by default. They reach your other computers only by iCloud, Dropbox or whatever syncs the folder.
 - The agent asks a lot of questions before it starts work.
 - Agents never commit for you, and never sign your commits with a model's name.
 

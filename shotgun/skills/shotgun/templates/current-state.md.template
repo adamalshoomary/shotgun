@@ -4,14 +4,13 @@ Updated: {{DATE}}
 
 ## Observed state
 
-Implementation: {{WHAT_EXISTS_OR_NOT_STARTED}}
+What exists: {{WHAT_EXISTS_OR_NOT_STARTED}}
 Verification: {{DATED_EVIDENCE_OR_NOT_YET_VERIFIED}}
-Source location/revision and uncommitted work: {{OBSERVED_GIT_STATE_OR_NO_GIT}}
-Deployment: {{ENVIRONMENT_VERSION_AND_EVIDENCE_OR_NOT_DEPLOYED}}
+Where the work lives: {{FOLDER_AND_WITH_GIT_THE_BRANCH_AND_UNCOMMITTED_WORK}}
+Delivered: {{WHERE_AND_WHEN_WITH_EVIDENCE_OR_NOT_YET}}
 
 ## Limits and unresolved observations
 
 {{PRESENT_LIMITATIONS_AND_UNKNOWNS_WITH_RELEVANT_LINKS}}
 
-Keep work order, blockers and resume instructions in improvement-plan.md only. Put
-detailed operational facts in supporting files when the active work needs them.
+Put detailed operational facts in supporting files when the active work needs them.

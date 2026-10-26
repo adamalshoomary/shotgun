@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stage the files that a shotgun release carries, and serve them the way GitHub does.
 
-A release holds its files flat: the kit's SKILL.md, VERSION, four guides and five templates,
+A release holds its files flat: the kit's SKILL.md, VERSION, three guides and five templates,
 plus install.sh and install.ps1. A release cannot hold a name that starts with a dot, so
 .gitignore.template travels as gitignore.template. The release workflow uploads the files.
 CI serves them on 127.0.0.1, then installs shotgun from that address the way a user installs
@@ -28,7 +28,6 @@ FILES = {
     "SKILL.md": KIT / "SKILL.md",
     "VERSION": KIT / "VERSION",
     "SETUP.md": KIT / "SETUP.md",
-    "CONTINUE.md": KIT / "CONTINUE.md",
     "WORKFLOW.md": KIT / "WORKFLOW.md",
     "MIGRATIONS.md": KIT / "MIGRATIONS.md",
     "AGENTS.md.template": KIT / "templates" / "AGENTS.md.template",

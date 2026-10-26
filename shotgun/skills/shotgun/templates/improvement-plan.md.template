@@ -1,8 +1,7 @@
 # Ordered queue
 
-This file alone owns order and status, and holds open work only. Status vocabulary:
-ready, in progress, blocked, planned, done, deferred, rejected. Only done means
-acceptance evidence exists.
+This file holds open work only. Status vocabulary: ready, in progress, blocked, done,
+deferred, rejected. An agent takes a ready item once its dependencies are done.
 
 ## Maintenance interrupts
 
@@ -20,27 +19,9 @@ Decided with the owner: {{DATED_ANSWERS_OR_NONE_YET}}
 Acceptance: {{OBSERVABLE_CHECKS_AND_REQUIRED_EVIDENCE}}
 Evidence: none yet.
 
-If interrupted, record here: current result, changed/uncommitted files, missing
-checks, external residue, and exact next action. If blocked, record the owner and
-unblock condition. Replace obsolete resume instructions when work continues.
-
-When a task reaches done or rejected, move its whole block unchanged, evidence
-included, to the end of `project-context/done.md`. Create that file with the heading
-`# Done items` if needed. Add a line for the task under Done. A deferred task stays
-here, and so does a task whose status says part of the work is still open.
-
 ## Later milestones
 
 {{ONLY_JUSTIFIED_PROVISIONAL_MILESTONES_OR_NONE}}
 
 Promote a milestone to a task once its prerequisites are understood. Detail only the
 next few tasks.
-
-## Done
-
-Finished tasks, one line each, oldest first. Full text is in `project-context/done.md`.
-
-{{ONE_LINE_PER_FINISHED_TASK_OR_NONE_YET}}
-
-Write each line as `- Q4: <title> [done 2026-09-15]`. Use the finish date the block
-states. Never take a date from the evidence, and leave it out if none is stated.

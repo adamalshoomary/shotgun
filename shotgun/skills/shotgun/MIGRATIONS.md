@@ -19,6 +19,148 @@ as instructions to an agent.
 Format: one block per version, newest first. An agent reads only the blocks above the
 version recorded in the project's AGENTS.md.
 
+Blocks for 4.0.0 and older were removed on 26 October 2026. Release v5.1.0 holds their
+text. A project on one of those versions gets the blocks below and the heading
+comparison.
+
+---
+
+## 6.0.0 (2026-10-26)
+
+**Each rule has one home.** The rules for asking, reporting, naming the chat and plain
+writing now live in AGENTS.md only. `project-context/WORKFLOW.md` no longer holds them,
+and this update replaces that file whole. The heading comparison cannot see the new
+wording inside existing AGENTS.md sections.
+
+If the 5.0.0 block in this same update replaced these sections with the template's
+text, skip this block. Otherwise propose these edits to AGENTS.md:
+
+1. In `## Every turn`, find the item that ends "Give every option a consequence."
+   Replace that sentence with "Describe each option and its consequence in the owner's
+   terms. When you stop asking, say what you still do not know."
+2. In `## Every turn`, find the item that starts "Write plainly". Insert ", in every
+   file and message you write" after "Write plainly".
+3. In `## Environment and access`, add "Read this section before you use a browser, a
+   database or an outside service." after the line about fallbacks. Add "If the owner
+   says their setup changed, update this section and nothing else." after the line
+   about absent capabilities.
+4. In `## Naming the chat`, add "Set the name with the platform's rename tool, such as
+   `set_session_title` in the Claude desktop app. If the tool is listed but not loaded,
+   load it first." after "Use the prefix exactly as written above." Replace "If the
+   platform cannot set a title" with "If the platform has no rename tool".
+
+Match each sentence on meaning. If the owner reworded a sentence, show the proposed
+change beside their text. Keep every line the owner filled in, such as the
+`Chat prefix:` line and each Environment entry.
+
+**Finished items leave the queue completely.** The queue template lost its `## Done`
+section. Finished items live only in `project-context/done.md`, and
+`project-context/WORKFLOW.md` carries the rule for moving them. The heading comparison
+cannot see what to move.
+
+If the 5.0.0 block runs in this same update, skip its step 6. Then:
+
+1. If the queue still holds a block whose status starts with done or rejected, move it
+   by steps 1 to 5 of the 5.0.0 block.
+2. Read the `## Done` section of improvement-plan.md. Find each line whose item has a
+   block in `done.md`. Copy any date on the line into that block's heading, right after
+   the status word. Then drop the line.
+3. If lines or owner text remain in the Done section, move them to `done.md`. Create
+   that file if it does not exist. If it has no `# Done items` title, add one at the
+   top.
+4. Put the moved text directly under that title, in a section headed
+   `## Moved from the queue's Done list`. Keep its words and its order.
+5. Remove the `## Done` section. Its two kit paragraphs start "Finished tasks, one line
+   each" and "Write each line as".
+6. Remove the kit paragraphs that start "When a task reaches done or rejected" and "If
+   interrupted, record here", wherever they sit in the queue. `WORKFLOW.md` carries
+   both rules now.
+7. Check that each item id from the old Done list appears in `done.md`. If one is
+   missing, put both files back and stop.
+8. In AGENTS.md, in `## Start here`, end the sentence about `done.md` with ", such as
+   the owner asking what is finished".
+
+**Agents save where they stopped, and record new work at once.** `/shotgun save` and
+the Handoff section of `project-context/WORKFLOW.md` write the next step into the item.
+The heading comparison cannot see two new items in an existing list. In AGENTS.md, add
+these two items at the end of `## Every turn`, numbered after the last item:
+
+- "When the owner describes new work, add it to the queue at once as a ready item.
+  Include the facts the next agent cannot find itself: decisions with reasons, numbers,
+  links and owner preferences. If the order is unclear, ask where it goes. If you cannot
+  tell whether the owner wants it done, ask."
+- "When the owner says they are stopping or moving to a new chat, save as Handoff in
+  `project-context/WORKFLOW.md` describes."
+
+**Agents keep working while the owner is away.** The Away section of
+`project-context/WORKFLOW.md` holds the rule. The heading comparison cannot see a new
+item in an existing list. In AGENTS.md, add this item at the end of `## Every turn`,
+numbered after the last item:
+
+- "When the owner says they will be away, work as Away in
+  `project-context/WORKFLOW.md` describes."
+
+**Items are ready once their dependencies are done.** The status "planned" is gone,
+because no rule moved a planned item to ready. The heading comparison cannot see a
+changed word inside a line. Make these edits:
+
+1. In improvement-plan.md, remove "planned" from the status vocabulary line. After it,
+   add "An agent takes a ready item once its dependencies are done."
+2. Change each item marked planned to ready. Keep any words after the status word,
+   such as a date or a reason. List each item you change in the summary.
+3. In AGENTS.md, in the `## Every turn` item about new work, change "as a planned
+   item" to "as a ready item". Skip this step if the save block above added the item.
+
+**Rules and decisions live in the purpose file.** The heading comparison sees the new
+`Decided:` field. It cannot see a renamed field, moved text or a changed sentence.
+Propose these edits:
+
+1. In project-purpose.md, rename "Hard constraints" to "Rules that decide the result".
+   Where a rule came from a file in the project, add that file and its line.
+2. Find each decisions list the project keeps elsewhere, such as "Standing decisions"
+   in current-state.md. Move each decision in force to the Decided list, one line each,
+   with its date. Move the full wording to the end of `project-context/done.md`.
+3. In AGENTS.md, in `## Project rules`, replace the sentence that starts "Move any other
+   section over" with "Write each rule the owner gives as one line here, or in the
+   Decided list of project-purpose.md. Never create a file or a memory entry for it."
+4. In AGENTS.md, in `## Every turn`, add "Never propose an idea that the Decided list in
+   project-purpose.md rejects." to the item that starts "Never ask what the files
+   already answer".
+
+List each moved decision in the summary.
+
+If the owner already has a rule that does the same job, show it beside these items and
+ask which to keep.
+
+**Status answers in plain words.** `/shotgun status` and a plain question such as
+"what is left?" follow Status in `project-context/WORKFLOW.md`. The heading comparison
+cannot see a new item in an existing list. In AGENTS.md, add this item at the end of
+`## Every turn`, numbered after the last item:
+
+- "When the owner asks what is done, next or left, report as Status in
+  `project-context/WORKFLOW.md` describes."
+
+Leave each existing note about an owner action as it is. Status reads older wording by
+meaning.
+
+**Shotgun fits projects without git.** The heading comparison cannot see that a project
+has no git. If `git rev-parse --is-inside-work-tree` fails in the project, propose
+removing the `## Commits` section and the `Commit/push policy:` line from AGENTS.md.
+Move any owner text in them to `## Project rules` first.
+
+**Startup files have word limits.** `project-context/WORKFLOW.md` now sets a limit for
+each startup file, and each save trims a file that is over. The heading comparison
+cannot see a file that is too long. Do these steps after every other step of this
+update:
+
+1. Count the words in each startup file, and in the decisions list on its own.
+2. For each file over its limit, follow the trim steps under Word limits in
+   `<kit>/WORKFLOW.md`. Treat each status note, result and dated narrative in the state
+   file as history unless it is still true today.
+3. List each move in the summary's separate list, with the text it moves. List each
+   decision with its one-line form beside the full wording.
+4. Report the word count of each file before and after.
+
 ---
 
 ## 5.1.0 (2026-10-15)
@@ -134,267 +276,3 @@ removal, so apply each step below. Show the owner each change and ask once for e
    change for each line found.
 
 Leave any `learning/` folder exactly as it is. It is the owner's history.
-
----
-
-## 4.0.0 (2026-10-15)
-
-**The command is now `/shotgun`.** It was `/handoff`. Codex users type `$shotgun`.
-The skill installs to `~/.claude/skills/shotgun` and `~/.agents/skills/shotgun`.
-The installer removes an old `handoff` skill folder only when its `SKILL.md` names
-the shotgun repository.
-
-**The version line is renamed.** In AGENTS.md, `Handoff system version:` becomes
-`Shotgun version:`. The paragraph under it names `/handoff update`, which becomes
-`/shotgun update`. Show the owner the current lines and the new lines side by side,
-then ask before you change them.
-
-Search the rest of the project's AGENTS.md for `/handoff`. Show each line that holds
-it, propose the same line with `/shotgun`, and ask once for all of them.
-
-**Updates come from GitHub releases.** The update check reads `VERSION` from the
-latest release. A kit older than 4.0.0 reads it from the repository root, where it no
-longer exists, so an old kit reports that it could not check. Tell the owner to
-install again with the command in the README.
-
-No other project file changes.
-
----
-
-## 3.1 (2026-09-19)
-
-**Chat naming is new.** AGENTS.md gains a `## Naming the chat` section holding a
-`Chat prefix:` line. Ask the owner for a short project name, two words at most, and
-write it there. The rule: name the chat as the session opens, rename it once when the
-real subject is clear, then never again for the life of that chat. Where the platform
-cannot set a title, the agent prints the name instead, on those same two occasions.
-
-Why: every chat arrived called something like "handoff continuation", and a list of
-forty of them was unusable. Naming twice and no more is the owner's own constraint: a
-title that keeps moving is worse than a stale one, because he memorises a name, comes
-back for it, and finds it gone. A chat covering three subjects keeps its second name.
-
----
-
-## 3.0 (2026-09-19)
-
-Three removals and one addition. This is the first release that takes things away, so
-read all four points before presenting a plan.
-
-**VOICE.md is gone from the system.** Delete the file from the project root and delete
-the `## Voice` section from AGENTS.md. In its place the AGENTS.md template carries a
-`## Writing` section holding one instruction: write plainly, short sentences, no jargon,
-no term the owner has not used first.
-
-Ask the owner before deleting their VOICE.md. Some of them wrote their own rules into
-it and will want the text back, so show them the file and offer to move it somewhere the
-system does not manage. Never delete it silently.
-
-**Learning mode is on or off.** The `Learning mode:` line takes `on` or `off` in place
-of `0`, `1` and `2`. A project recorded as `2` or `1` becomes `on`. A project recorded
-as `0` becomes `off`. Level 2 no longer exists: an agent asks the owner nothing at the
-close of a finished item. Ask during the work instead, when an answer would change what
-gets built.
-
-**The explanation moved into current-state.md.** The per-item explainer file is gone.
-Add a `## What just changed and why` section to current-state.md, above
-`## Limits and unresolved observations`. When an item is finished and learning mode is
-on, rewrite that section in full so it explains that item to the owner, then say in one
-sentence that it is there. It holds the most recent item and nothing before it.
-
-Remove the `Explainer:` line from the queue's task block in improvement-plan.md, and
-remove the paragraph telling an agent to replace it. Leave `Explainer:` lines already
-written under finished tasks: they point at real files and are part of the record.
-
-An existing `learning/` directory is the owner's history. Leave every file in it exactly
-as it is, leave it out of the reading order, and tell the owner the system no longer
-writes there. Do not migrate old explainers into current-state.md; that section holds one
-item and merging years of them into it would defeat the change.
-
-`templates/.gitignore.template` no longer ignores `learning/` or `VOICE.md`. A project
-whose own .gitignore lists them can keep those lines, because the files may still exist.
-
-**Reporting rules are new and they bind.** AGENTS.md gains a `## Reporting to the owner`
-section, and the same rules sit in SKILL.md so they apply in a project set up before 3.0.
-Report what someone can now do that they should not be able to do, or what the owner can
-now do that they could not before. Six lines opens a session. No file paths, function
-names or queue identifiers unless the owner asks or has to open something themselves.
-
-Why all four: the owner of this project ran 2.x on real work for four days. He did not
-read the explainer files, described the level 2 questions as a tax, and could not read a
-session opener that was correct and dense. Each removal here is a feature that measured
-worse than nothing.
-
----
-
-## 2.9 (2026-09-15)
-
-`/handoff update` now updates the kit before it updates the project. It fetches the
-published `VERSION` over https, reports both numbers, shows the reinstall command and
-waits for the owner. A failed fetch is reported as a failed check and never as proof the
-kit is current.
-
-It also handles a project recorded at a version newer than the installed kit, which it
-previously had no rule for. It stops rather than downgrade. Where the project folder
-itself holds `templates/` and `MIGRATIONS.md`, that project is the kit's own source and
-is meant to run ahead, so the command says so and stops.
-
-The README's Updating section was wrong: it told people to pull a copy of the repository,
-which almost nobody has. It now covers `npx skills update -g` and how to check an install.
-
-No project file changes.
-
----
-
-## 2.8 (2026-09-15)
-
-Nothing in a project changes. Everyone must reinstall.
-
-Until now `install.sh` copied only `SKILL.md`, so Claude Code users got a skill with no
-`VERSION`, no `templates/` and no `MIGRATIONS.md`. Every command that needs those failed
-outside the kit's own folder. `SKILL.md` also referred to "the starter folder" without
-ever saying where it was.
-
-`SKILL.md` now opens by distinguishing the kit from the project and resolves the kit as
-the directory holding itself, `${CLAUDE_SKILL_DIR}` in Claude Code. `install.sh` copies
-the whole directory.
-
-Tell the owner to run `npx skills add adamalshoomary-ctrl/shotgun` again, or
-`sh install.sh` from a fresh clone. An agent whose kit directory holds only `SKILL.md`
-must say so and stop rather than searching the disk.
-
----
-
-## 2.7 (2026-09-15)
-
-Distribution only. The repository gained `.claude-plugin/marketplace.json` and
-`.claude-plugin/plugin.json`, so Claude Code users can install it with
-`/plugin marketplace add adamalshoomary-ctrl/shotgun` and find it in the Discover tab.
-
-`skills/handoff/SKILL.md` is a symlink to the root `SKILL.md`, which the plugin format
-requires and the `npx skills` resolver does not. One real file, two paths to it, so
-neither copy can drift from the other.
-
-No project file changes, and nothing about the skill's behaviour changed.
-
----
-
-## 2.6 (2026-09-15)
-
-`project-context/LEARNING.md` must be replaced with the starter's copy. The level 2
-question rules were rewritten after the questions failed on this project's own owner,
-who could not follow them.
-
-The old file said only to ask about judgement and consequence. The new one adds three
-rules: ask about something the owner watched happen in the session, use the words used
-at the time, and make the answer matter to them. It carries a worked pair showing the
-same question asked badly and well, and it tells the agent what to do when the owner
-cannot follow a question, which is to answer it themselves and log the cause.
-
-No other project file changes.
-
----
-
-## 2.5 (2026-09-15)
-
-`SKILL.md` moved to the repository root so `npx skills add adamalshoomary-ctrl/shotgun`
-resolves it. Nothing about the skill's content changed, and an existing install keeps
-working. No project file changes.
-
----
-
-## 2.4 (2026-09-15)
-
-The skill moved from `.claude/skills/handoff/` to `skill/handoff/` in the repository,
-and `install.sh` now copies it into `~/.claude/skills/` and `~/.agents/skills/` so
-Claude Code, Codex and the other Agent Skills adopters all find it. Tell the owner to
-run the installer once and restart their agent. Any old copy under a project's
-`.claude/skills/handoff/` can be deleted; the installed personal copy replaces it.
-
-The skill body no longer depends on `$0` substitution, which only Claude Code performs.
-No project file changes.
-
----
-
-## 2.3 (2026-09-15)
-
-`project-context/ORCHESTRATION.md` was restructured and must be replaced with the
-starter's copy. The old file mixed two decisions in one table: which agent and model
-the owner opens, and which model an agent requests for a subagent. An agent reading
-the old table could take a row about the owner's session as an instruction it was
-meant to act on.
-
-The new file splits them. One short section addressed to the owner, carrying a
-recommendation and no authority. One table addressed to the agent, covering delegated
-work only and saying so.
-
-Tell the owner the rule in one sentence when you apply it: they open whatever agent
-they want, and no agent may change that or suggest changing it unless asked.
-
-No project file changes.
-
----
-
-## 2.2 (2026-09-15)
-
-AGENTS.md gains a `## Commits` section. The structure check finds it, and the wording
-comes from the template unchanged.
-
-The default changed. Agents no longer commit at all; the owner reads the diff and
-writes the history. A project whose AGENTS.md already grants commit permission keeps
-that grant, and you ask the owner whether they still want it before touching the line.
-Show them the old wording and the new default side by side.
-
-The attribution rule inside that section is neither a setting nor a question. Apply it
-whatever the owner chooses about committing.
-
-Say this to the owner in plain words when you apply it: a coding agent's own harness
-often instructs it to add a `Co-Authored-By` trailer, which makes the model a visible
-contributor on GitHub. This section overrides that instruction. Where earlier commits
-already carry the trailer, offer to amend the recent ones, and tell them a force push
-is needed for anything already pushed.
-
----
-
-## 2.1 (2026-09-15)
-
-The handoff files now stay out of the published repository by default. Copy
-`templates/.gitignore.template` to the project root as `.gitignore` when the project
-has none, and merge its entries when one exists. Ask the owner first, and tell them
-what it costs: a collaborator cloning the remote receives no handoff files, and an
-agent on another machine sees the current state only once file sync has finished.
-
-Where the owner wants the repository to carry continuity for a team, uncomment the
-four state files in that template and say so in the project's AGENTS.md Authority
-section.
-
-The startup reading target in the README moved from roughly 2,000 words to roughly
-3,000. Nothing was cut to reach it. No project needs changing.
-
----
-
-## 2.0 (2026-09-15)
-
-Files to copy into the project if absent:
-
-- `VOICE.md` at the project root. Ask the owner whether the shipped guide is theirs
-  before leaving it in place.
-- `project-context/LEARNING.md`
-- `project-context/ORCHESTRATION.md`, replacing any 1.x copy. The 1.x version carried
-  a Codex-only model table and no account of delegation cost.
-
-Values the owner must choose, because no default is safe to assume:
-
-- `Learning mode:` in AGENTS.md. Describe levels 0, 1 and 2 in one sentence each,
-  then ask. The starter default is 2.
-- Every line of the AGENTS.md Environment section. Ask; write "none" where the owner
-  has no such access.
-
-Do not backfill explainers for tasks completed before the upgrade. Offer
-`/handoff explain <task-id>` for any single item the owner wants written up.
-
----
-
-## 1.0 (2026-09-06)
-
-First release. Four startup files, templates, ORCHESTRATION.md.

@@ -13,7 +13,7 @@ what you know and reread only changed or relevant files. For a small, explicitly
 requested standalone edit, read only the instructions and files it needs. If scope or
 context is unclear, read the startup files. Read supporting records only as needed.
 Read `project-context/done.md`, which holds finished items, and other history only for
-a concrete reason.
+a concrete reason, such as the owner asking what is finished.
 
 ## Every turn
 
@@ -24,9 +24,11 @@ a concrete reason.
    and suggest answers.
 4. Ask about every open decision as soon as it would change the work. Ask up to four
    questions a round, with follow-ups, until no answer would change it. Put your
-   recommended option first, and mark it. Give every option a consequence.
+   recommended option first, and mark it. Describe each option and its consequence in
+   the owner's terms. When you stop asking, say what you still do not know.
 5. Never ask what the files already answer, or a decided question. Record each answer
-   under its queue item in "Decided with the owner", with the date.
+   under its queue item in "Decided with the owner", with the date. Never propose an
+   idea that the Decided list in project-purpose.md rejects.
 6. If the owner says go, proceed or just do it, state your assumptions in one line and
    start.
 7. Report what someone can now do that they should not, or what the owner can now do
@@ -37,38 +39,52 @@ a concrete reason.
 9. Never explain a discrepancy that the owner has not noticed and is not affected by.
    Name a file, a function, a rule number or a queue item only when the owner asks or
    has to open it.
-10. Write plainly: short sentences, no jargon, no filler, and no term the owner has not
-    used first.
+10. Write plainly, in every file and message you write: short sentences, no jargon,
+    no filler, and no term the owner has not used first.
 11. Before you delegate to another agent, read Execution in `project-context/WORKFLOW.md`.
+12. When the owner describes new work, add it to the queue at once as a ready item.
+    Include the facts the next agent cannot find itself: decisions with reasons,
+    numbers, links and owner preferences. If the order is unclear, ask where it goes.
+    If you cannot tell whether the owner wants it done, ask.
+13. When the owner says they are stopping or moving to a new chat, save as Handoff in
+    `project-context/WORKFLOW.md` describes.
+14. When the owner says they will be away, work as Away in
+    `project-context/WORKFLOW.md` describes.
+15. When the owner asks what is done, next or left, report as Status in
+    `project-context/WORKFLOW.md` describes.
 
 ## Authority and permissions
 
 Commit/push policy: {{OWNER_POLICY_OR_EXPLICIT_UNKNOWN}}
-Deployment/external-action policy: {{OWNER_POLICY_OR_EXPLICIT_UNKNOWN}}
-Technical constraints and verified commands: {{PROJECT_SPECIFIC_RULES}}
+Delivery and other outside actions: {{OWNER_POLICY_OR_EXPLICIT_UNKNOWN}}
+Constraints and verified commands: {{PROJECT_SPECIFIC_RULES}}
 
 ## Environment and access
 
 Record permissions and pointers here, never a tool list. Each line names a fallback
-for when the thing is absent.
+for when the thing is absent. Read this section before you use a browser, a database
+or an outside service.
 
 Browser and signed-in sessions: {{ALLOWED_OR_NOT_AND_WHAT_FOR_OR_NONE}}
-Database, backend or deployment access: {{WHICH_PROJECT_WHICH_ENVIRONMENT_AND_THE_HARD_LIMIT_OR_NONE}}
+Database, backend or delivery access: {{WHICH_PROJECT_WHICH_ENVIRONMENT_AND_THE_HARD_LIMIT_OR_NONE}}
 Design, ticketing or document sources: {{WHERE_THEY_LIVE_AND_WHICH_ONE_IS_AUTHORITATIVE_OR_NONE}}
 Preferred route when several tools could do a job: {{OWNER_PREFERENCE_OR_NO_PREFERENCE}}
 If a listed capability is missing: {{FALLBACK_OR_STOP_AND_ASK}}
 
 If a listed capability is absent, add a dated line under its entry. Tell the owner,
-then use its fallback.
+then use its fallback. If the owner says their setup changed, update this section and
+nothing else.
 
 ## Naming the chat
 
 Chat prefix: {{SHORT_PROJECT_NAME}}
 
 Name the chat as the session opens: `<prefix> <queue id>: <subject>`. If no item is in
-play, drop the id. Use the prefix exactly as written above. Rename the chat once, when
-the real subject is clear, and never again. If the platform cannot set a title, print
-the name as the first line of the first message and of the message after the rename.
+play, drop the id. Use the prefix exactly as written above. Set the name with the
+platform's rename tool, such as `set_session_title` in the Claude desktop app. If the
+tool is listed but not loaded, load it first. Rename the chat once, when the real
+subject is clear, and never again. If the platform has no rename tool, print the name
+as the first line of the first message and of the message after the rename.
 
 ## Commits
 
@@ -87,5 +103,5 @@ Owner's commit setting, where it differs from the default above:
 {{OWNER_RULES_OR_NONE}}
 
 A rule here wins over `project-context/WORKFLOW.md`. Keep Authority and Environment
-entries in their sections. Move any other section over about 20 lines or 300 words,
-word for word, to its own file in `project-context/`, and link it here.
+entries in their sections. Write each rule the owner gives as one line here, or in the
+Decided list of project-purpose.md. Never create a file or a memory entry for it.
