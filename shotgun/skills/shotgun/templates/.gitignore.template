@@ -13,13 +13,13 @@ project-context/
 # by running setup themselves. And an agent on another machine sees the current
 # state only once sync has finished, so check that before you ask one to continue.
 
-# Team mode. Uncomment the four state files below to commit them instead, so that
-# teammates and other machines receive the queue and the current state through the
-# repository. Note that current-state.md carries the plain-language explanation of the
-# last finished item, so sharing it shares that too.
+# Team mode. Uncomment the lines below to commit them instead, so that teammates and
+# other machines receive the queue, the current state and the workflow through the
+# repository.
 # !AGENTS.md
 # !current-state.md
 # !project-purpose.md
 # !improvement-plan.md
+# !project-context/
 
 .DS_Store

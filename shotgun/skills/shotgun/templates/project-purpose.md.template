@@ -1,11 +1,16 @@
 # Project purpose
 
+The owner wrote this file. Add the owner's new decisions. Change or remove a line only
+after the owner says yes.
+
 User and problem: {{WHO_NEEDS_WHAT_AND_WHY}}
 Successful outcome: {{OBSERVABLE_USER_RESULT}}
 Rules that decide the result: {{EACH_BINDING_RULE_WITH_ITS_SOURCE_FILE_AND_LINE_OR_TIMESTAMP}}
 Non-goals: {{EXPLICIT_EXCLUSIONS}}
 Unvalidated assumptions: {{WHAT_NEEDS_EVIDENCE}}
-Decided: {{EACH_LASTING_DECISION_OR_REJECTED_IDEA_WITH_DATE_AND_REASON_OR_NONE_YET}}
+Decided: {{EACH_LASTING_DECISION_WITH_REASON_SCOPE_AND_DATE_OR_NONE_YET}}
 
 Describe outcomes for the user, and leave the method open until it is tested.
 Match every advertised claim to evidence. State completeness and release requirements.
+Write each Decided line as the decision, then `Why:` and the reason, then `Applies to:`
+and what it covers, then the date and the item in brackets.

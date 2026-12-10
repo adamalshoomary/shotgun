@@ -15,8 +15,9 @@ Why: {{USER_VALUE_OR_RISK}}
 Scope and exclusions: {{BOUNDARIES}}
 Dependencies: {{PREREQUISITES_OR_NONE}}
 Read: {{RELEVANT_EXISTING_FILES_OR_NONE_YET}}
-Decided with the owner: {{DATED_ANSWERS_OR_NONE_YET}}
+Decided with the owner: {{DATED_ANSWERS_WITH_REASON_AND_SCOPE_OR_NONE_YET}}
 Acceptance: {{OBSERVABLE_CHECKS_AND_REQUIRED_EVIDENCE}}
+Owner checks: {{CHECKS_ONLY_THE_OWNER_CAN_MAKE_OR_NONE}}
 Evidence: none yet.
 
 ## Later milestones

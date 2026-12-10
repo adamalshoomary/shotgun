@@ -4,7 +4,7 @@
 
 **Your agent interviews you, plans the project, and proves every item done.**
 
-Start a new project or bring one you've begun. The agent asks round after round of questions, with follow-ups, until nothing is left to guess. Then it works through the plan one item at a time and shows proof before it moves on. Any agent, in any new chat, picks up where the last one stopped.
+Start a new project or bring one you've begun. The agent asks you only what it cannot undo cheaply or what comes down to your taste, and shows you samples of anything you judge by eye. Then it works through the plan one item at a time and shows proof before it moves on. Any agent, in any new chat, picks up where the last one stopped.
 
 [![Release](https://img.shields.io/github/v/release/adamalshoomary/shotgun?label=release&color=2f6b4f)](https://github.com/adamalshoomary/shotgun/releases/latest)
 [![Tests](https://img.shields.io/github/actions/workflow/status/adamalshoomary/shotgun/test.yml?label=tests)](https://github.com/adamalshoomary/shotgun/actions/workflows/test.yml)
@@ -85,7 +85,7 @@ Other commands:
 ## Limits
 
 - With git, the four files stay out of your published repository by default. They reach your other computers only by iCloud, Dropbox or whatever syncs the folder.
-- The agent asks a lot of questions before it starts work.
+- The agent makes small choices itself and lists each one under its item, so you can reverse it.
 - Agents never commit for you, and never sign your commits with a model's name.
 
 ## For agents

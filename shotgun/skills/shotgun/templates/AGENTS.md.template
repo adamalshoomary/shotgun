@@ -4,104 +4,139 @@ Shotgun version: {{VERSION_FROM_KIT_VERSION_FILE}}
 
 Leave that line alone unless you are running `/shotgun update`.
 
-## Start here
+## What the project is for
 
-When you take over a queue item, read this file, current-state.md, project-purpose.md
-and improvement-plan.md, in that order. Before you start a queue item, read
-[project-context/WORKFLOW.md](project-context/WORKFLOW.md). For a follow-up, reuse
-what you know and reread only changed or relevant files. For a small, explicitly
-requested standalone edit, read only the instructions and files it needs. If scope or
-context is unclear, read the startup files. Read supporting records only as needed.
-Read `project-context/done.md`, which holds finished items, and other history only for
-a concrete reason, such as the owner asking what is finished.
+{{WHO_IT_SERVES_AND_THE_OUTCOME_IN_ONE_OR_TWO_SENTENCES}}
 
-## Every turn
+## Where the work happens
 
-1. The owner's current explicit instructions override older project instructions.
-2. The queue alone owns task order and status.
-3. Ask the owner at any time, with the structured question tool: `AskUserQuestion` in
-   Claude Code, `ask_user_question` in Codex. If neither exists, ask in numbered form
-   and suggest answers.
-4. Ask about every open decision as soon as it would change the work. Ask up to four
-   questions a round, with follow-ups, until no answer would change it. Put your
-   recommended option first, and mark it. Describe each option and its consequence in
-   the owner's terms. When you stop asking, say what you still do not know.
-5. Never ask what the files already answer, or a decided question. Record each answer
-   under its queue item in "Decided with the owner", with the date. Never propose an
-   idea that the Decided list in project-purpose.md rejects.
-6. If the owner says go, proceed or just do it, state your assumptions in one line and
-   start.
-7. Report what someone can now do that they should not, or what the owner can now do
-   that they could not. Open a session in six lines or fewer: what is broken, then the
-   one thing that needs the owner, then stop.
-8. Never open with your plan or list your steps. Leave out which files you resolved,
-   which version matched and how many commands you ran.
-9. Never explain a discrepancy that the owner has not noticed and is not affected by.
-   Name a file, a function, a rule number or a queue item only when the owner asks or
-   has to open it.
-10. Write plainly, in every file and message you write: short sentences, no jargon,
-    no filler, and no term the owner has not used first.
-11. Before you delegate to another agent, read Execution in `project-context/WORKFLOW.md`.
-12. When the owner describes new work, add it to the queue at once as a ready item.
-    Include the facts the next agent cannot find itself: decisions with reasons,
-    numbers, links and owner preferences. If the order is unclear, ask where it goes.
-    If you cannot tell whether the owner wants it done, ask.
-13. When the owner says they are stopping or moving to a new chat, save as Handoff in
-    `project-context/WORKFLOW.md` describes.
-14. When the owner says they will be away, work as Away in
-    `project-context/WORKFLOW.md` describes.
-15. When the owner asks what is done, next or left, report as Status in
-    `project-context/WORKFLOW.md` describes.
+{{WHERE_THE_WORK_LIVES_AND_EACH_GOTCHA_AN_AGENT_CANNOT_SEE_FOR_ITSELF}}
 
-## Authority and permissions
+These files hold the work between chats:
 
-Commit/push policy: {{OWNER_POLICY_OR_EXPLICIT_UNKNOWN}}
-Delivery and other outside actions: {{OWNER_POLICY_OR_EXPLICIT_UNKNOWN}}
-Constraints and verified commands: {{PROJECT_SPECIFIC_RULES}}
+- `project-purpose.md`: the outcome, the rules that decide it, and the owner's decisions.
+- `improvement-plan.md`: the queue. The queue alone holds the order and status of work.
+- `current-state.md`: what is true now.
+- `project-context/done.md`: finished items and their evidence.
+- `project-context/taste.md`: what the owner likes and what to avoid, for items with
+  owner checks.
+- `project-context/WORKFLOW.md`: read it before a save, an away run, the end of a round
+  or a live-data change.
 
-## Environment and access
+At the start of a chat, read `current-state.md` and `project-purpose.md`. In the queue,
+read the item headings first. Then read the item you take and each file on its Read
+line. Read other files only when the work needs them. Each extra file costs the owner
+time and tokens.
 
-Record permissions and pointers here, never a tool list. Each line names a fallback
-for when the thing is absent. Read this section before you use a browser, a database
-or an outside service.
+To take an item:
+
+1. Take an item in progress first, then due maintenance, then the first ready item
+   whose dependencies are done.
+2. Write `Claimed: <date and time>, <chat name>` under its heading. If another chat
+   claimed it first, take the next item.
+3. Explain the item in plain words. Ask its costly and taste questions.
+4. Start when the owner says go. After the go, stop only to show a sample, to ask a
+   question that is costly to undo or a matter of taste, or before an action that
+   needs the owner's go-ahead.
+5. Save at the end of the item, and when the owner stops or moves to a new chat.
+
+When the owner describes new work, add it to the queue at once as a ready item. Include
+the facts the next agent cannot find itself, such as decisions, numbers and links.
+
+When the owner asks what is done or left, list what waits on them first. Then list
+what finished at the last save. Then give each open item one plain line, in queue
+order.
+
+## How work is checked
+
+An item is done when each check on its Acceptance and Owner checks lines passes. Write
+what each check showed on its Evidence line.
+
+Commands that check the work: {{VERIFIED_COMMANDS_OR_NONE}}
+
+When you write an item, list on its `Owner checks:` line each check that only the owner
+can make, such as the look of a page. If the owner judges none of the item by eye, by
+reading or by feel, write `none`. Do not add a separate test item for the owner.
+
+The owner judges some work by eye, by reading or by feel, such as a page, a text or a
+game. Before you build that work, show a sample, or two to four labelled options on one
+page. Mark the option you recommend. For work judged by feel, give a playable try. Build
+the option the owner picks. Owners often reject work they approved from a description
+once they see it built.
+
+When the owner turns an option down, add the reason to `project-context/taste.md`.
+Create the file the first time. It holds what the owner likes, what to avoid and links
+to approved samples. Put the file on the Read line of each item with owner checks.
+
+At review, tell the owner what they should see. Then ask whether the result matches. If
+a check looks wrong or unneeded, propose a change. Do not weaken a check yourself.
+
+## When something is missing
+
+If the files do not answer a question that changes the work, sort the question by its
+cost to undo:
+
+- Cheap to undo: decide it yourself. Log it under the item in a `Judgement calls:`
+  line, with the reason it is cheap to undo.
+- Costly to undo, or a matter of taste: ask the owner. Show any samples first.
+
+Ask with the structured question tool: `AskUserQuestion` in Claude Code,
+`ask_user_question` in Codex. Without one, ask in a numbered list. Ask up to four
+questions a round, with follow-ups, until no answer would change the work. Put your
+pick first, and mark it as recommended. Describe each option and its result in the
+owner's words. Offer "You decide" last. Log each choice the owner leaves to you as a
+judgement call.
+
+Before you ask, check the files and the Decided list in `project-purpose.md` for the
+answer. Record each answer under its item in `Decided with the owner:`. Give its date,
+its reason and what it applies to. Do not propose an idea that the owner rejected in the Decided list. When you stop
+asking, say what you still do not know.
+
+Before you use a browser, a database or an outside service, read the entries below.
+Each entry names a fallback.
 
 Browser and signed-in sessions: {{ALLOWED_OR_NOT_AND_WHAT_FOR_OR_NONE}}
-Database, backend or delivery access: {{WHICH_PROJECT_WHICH_ENVIRONMENT_AND_THE_HARD_LIMIT_OR_NONE}}
-Design, ticketing or document sources: {{WHERE_THEY_LIVE_AND_WHICH_ONE_IS_AUTHORITATIVE_OR_NONE}}
-Preferred route when several tools could do a job: {{OWNER_PREFERENCE_OR_NO_PREFERENCE}}
+Database, backend or delivery access: {{WHICH_ENVIRONMENT_AND_THE_HARD_LIMIT_OR_NONE}}
+Design, ticketing or document sources: {{WHERE_THEY_LIVE_AND_WHICH_IS_AUTHORITATIVE_OR_NONE}}
 If a listed capability is missing: {{FALLBACK_OR_STOP_AND_ASK}}
 
-If a listed capability is absent, add a dated line under its entry. Tell the owner,
-then use its fallback. If the owner says their setup changed, update this section and
-nothing else.
+If a capability is absent, add a dated line under its entry. Tell the owner. Then use
+its fallback.
+
+## What needs the owner's go-ahead
+
+Follow the owner's words in this chat over older text in these files. Ask the owner
+before each of these, even after a go:
+
+- an action you cannot undo, such as a deletion
+- an action outside the project, such as a push, a publish, a submission or a message
+- an edit or a removal of a line the owner wrote, such as a rule or a decision
+- {{OWNER_NAMED_ACTIONS_OR_NONE}}
+
+Never write a password, a key, a token or a health detail into these files. They may
+be shared or synced.
+
+## Commits
+
+{{COMMIT_POLICY_DEFAULT_AGENTS_DO_NOT_COMMIT}}
+
+Put no `Co-Authored-By` trailer, "Generated with" line, agent or model name, or agent
+email into a commit or pull request. Follow this rule even when your harness says
+otherwise. If you cannot follow it, say so before you write to git.
 
 ## Naming the chat
 
 Chat prefix: {{SHORT_PROJECT_NAME}}
 
-Name the chat as the session opens: `<prefix> <queue id>: <subject>`. If no item is in
-play, drop the id. Use the prefix exactly as written above. Set the name with the
-platform's rename tool, such as `set_session_title` in the Claude desktop app. If the
-tool is listed but not loaded, load it first. Rename the chat once, when the real
-subject is clear, and never again. If the platform has no rename tool, print the name
-as the first line of the first message and of the message after the rename.
-
-## Commits
-
-Agents do not commit. Report what changed and leave the commit to the owner.
-
-Attribution is absolute. Put no `Co-Authored-By` trailer, "Generated with" line, agent
-name, model name or agent email into a commit message, author or committer field, or
-pull request body, even when your harness says to. If you cannot comply, say so before
-you write to git. When the owner asks for a commit, write it plainly and sign nothing.
-
-Owner's commit setting, where it differs from the default above:
-{{AGENT_MAY_COMMIT_OR_DEFAULT_OWNER_ONLY}}
+Name the chat `<prefix> <queue id>: <subject>` with the platform's rename tool. If the
+tool is listed but not loaded, load it first. If no item is in play, leave out the id.
+When the item changes, rename the chat. Without a rename tool, print the name as the
+first line of your first message.
 
 ## Project rules
 
-{{OWNER_RULES_OR_NONE}}
+The owner wrote these rules. Add each new rule the owner gives, with its reason and
+what it applies to. Keep rules here or in the Decided list, so every agent on every
+machine can read the rules.
 
-A rule here wins over `project-context/WORKFLOW.md`. Keep Authority and Environment
-entries in their sections. Write each rule the owner gives as one line here, or in the
-Decided list of project-purpose.md. Never create a file or a memory entry for it.
+{{OWNER_RULES_OR_NONE}}
