@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>Install shotgun</title>
-<meta name="description" content="Your agent interviews you, plans the project, and proves every item done. Start a new project or bring one you&#39;ve begun. The agent asks you only what it cannot undo cheaply or what comes down to your taste, and shows you samples of anything you judge by eye. Then it works through the plan one item at a time and shows proof before it moves on. Any agent, in any new chat, picks up where the last one stopped.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fff3df">
+<title>shotgun</title>
+<meta name="description" content="Your agent interviews you, plans the project, and proves every item done. Any agent, in any new chat, picks up where the last one stopped.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="shotgun">
 <meta property="og:description" content="Your agent interviews you, plans the project, and proves every item done.">
@@ -14,113 +15,78 @@
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f6b4f'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3Es%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dmmono-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="vendor/three.module.min.js">
 <style>
-  :root {
-    --bg: #f6f8f5; --fg: #1f2328; --muted: #59636e; --panel: #ffffff; --line: #dde3dc;
-    --accent: #2f6b4f; --accent-fg: #ffffff; --code: #edf1ec;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0f1115; --fg: #e6e8eb; --muted: #9aa3ad; --panel: #171a20; --line: #2a2f37;
-      --accent: #6cc495; --accent-fg: #0f1a14; --code: #1e222a;
-    }
-  }
+  @font-face { font-family: "Fraunces"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(fonts/fraunces.woff2) format("woff2"); }
+  @font-face { font-family: "DM Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/dmmono-500.woff2) format("woff2"); }
+
+  :root { --sun: #fff3df; --green: #235c41; --ink: #4a3a2c; --amber: #ffd9a0; --ease: cubic-bezier(.22, 1, .36, 1); }
   * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  }
-  main { max-width: 640px; margin: 0 auto; padding: 56px 20px 40px; }
-  h1 { font-size: 52px; line-height: 1; letter-spacing: -0.03em; margin: 0 0 12px; }
-  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 10px; }
-  .lead { font-size: 20px; margin: 0 0 10px; color: var(--fg); font-weight: 600; text-wrap: balance; }
-  .lead-sub { font-size: 17px; margin: 0 0 32px; color: var(--muted); }
-  .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 12px; }
-  .btn {
-    display: inline-block; padding: 13px 20px; border-radius: 10px; font-weight: 600; text-decoration: none;
-    border: 1px solid var(--line); color: var(--fg); background: var(--panel);
-  }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
-  .btn:hover { filter: brightness(1.06); }
-  .btn:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .hint { color: var(--muted); margin: 0 0 32px; }
-  section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 0 0 16px; }
-  section p { margin: 0 0 10px; }
-  section pre + p { margin-top: 14px; }
-  .copy { display: flex; gap: 8px; align-items: stretch; }
-  code, pre { font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  .copy code, pre {
-    flex: 1; background: var(--code); border-radius: 8px; padding: 10px 12px; margin: 0;
-    overflow-x: auto; white-space: nowrap;
-  }
-  button {
-    font: inherit; font-weight: 600; padding: 0 16px; border-radius: 8px; cursor: pointer;
-    border: 1px solid var(--line); background: var(--bg); color: var(--fg);
-  }
-  .copy code { white-space: normal; overflow-wrap: anywhere; }
-  .tree { white-space: pre; }
-  .needs, footer { color: var(--muted); font-size: 14px; }
-  footer { margin-top: 28px; }
-  a { color: var(--accent); }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--sun); }
+  body { color: var(--ink); font: 500 14px/1.5 "DM Mono", ui-monospace, Menlo, monospace; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+  #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* The name alone, in the middle. It opens the page, then clears for the drive. */
+  .title { position: fixed; inset: 0; z-index: 2; display: grid; place-content: center; padding: 0 24px; text-align: center; pointer-events: none;
+    transition: opacity 1.6s var(--ease) 2.2s, translate 2.4s var(--ease) 2.2s, filter 1.6s var(--ease) 2.2s; }
+  .title h1 { margin: 0; color: var(--green); font: 900 clamp(64px, 13vw, 168px)/.9 "Fraunces", Georgia, serif; letter-spacing: -.035em;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0; }
+  .title p { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* the line under the name: read aloud, and shown on the plain page only */
+  .live .title { opacity: 0; translate: 0 -10px; filter: blur(6px); }
+
+  /* The links. With the drive running they sit unseen over the radio's keys. Without it they are ordinary buttons. */
+  .keys { position: fixed; left: 0; right: 0; top: calc(50% + clamp(64px, 10vw, 128px)); z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 26px; padding: 0 24px;
+    opacity: 0; animation: late .6s 2.6s var(--ease) forwards; }
+  @keyframes late { to { opacity: 1; } }
+  .keys a, .keys button { all: unset; cursor: pointer; }
+  html:not(.live) .keys a, html:not(.live) .keys button { color: var(--green); letter-spacing: .08em; text-transform: uppercase; font-size: 12.5px; border-bottom: 1px solid rgba(35, 92, 65, .35); padding: 3px 0; }
+  html:not(.live) .keys #k-install { padding: 15px 26px; border: 0; border-radius: 999px; background: var(--green); color: var(--sun); font-size: 13px; box-shadow: 0 14px 34px -14px rgba(35, 92, 65, .7); }
+  html:not(.live) .keys #k-music { display: none; }
+  html:not(.live) .keys :focus-visible { outline: 2px solid var(--green); outline-offset: 4px; border-radius: 6px; }
+  html:not(.js) #k-copy { display: none; }
+  .line { position: fixed; left: 0; right: 0; bottom: 9vh; z-index: 2; margin: 0; padding: 0 24px; text-align: center; font-size: 12px; letter-spacing: .03em; user-select: all; }
+
+  .boot .keys { animation: none; }
+  .live .keys { position: static; display: block; padding: 0; opacity: 1; animation: none; }
+  .live .keys a, .live .keys button { position: fixed; left: 0; top: 0; z-index: 3; display: block; border-radius: 6px; color: transparent; font-size: 1px; overflow: hidden; white-space: nowrap; user-select: none; will-change: transform; }
+  .live .keys :focus-visible { outline: 2px solid var(--amber); outline-offset: 5px; }
+  .js .line { display: none; }
+
+  /* No 3D on this browser, or no scripts: a plain page with the name, the line under it and the same links. */
+  .fallback body { background: linear-gradient(#f9dfb6 0%, #fff3df 52%, #e3c078 52.2%, #cfa95a 100%); }
+  .fallback #view { display: none; }
+  .fallback body, html:not(.js) body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; padding: 24px; }
+  .fallback .title, .fallback .keys, .fallback .line, html:not(.js) .title, html:not(.js) .keys, html:not(.js) .line { position: static; display: block; padding: 0; }
+  .fallback .keys, html:not(.js) .keys { display: flex; animation: none; opacity: 1; }
+  .fallback .title p, html:not(.js) .title p { position: static; width: auto; height: auto; margin: 22px auto 0; max-width: 34em; overflow: visible; clip-path: none; white-space: normal; font-size: clamp(12px, 1.25vw, 15px); letter-spacing: .04em; text-wrap: balance; }
+  .card .title, .card .keys, .card .line { display: none; }
+
+  @media (prefers-reduced-motion: reduce) { .title { transition: opacity .01s 2.2s; } .live .title { translate: none; filter: none; } }
 </style>
+<script>document.documentElement.classList.add("js");</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 </head>
 <body>
-<main>
+<canvas id="view" aria-hidden="true"></canvas>
+
+<div class="title">
   <h1>shotgun</h1>
-  <p class="lead">Your agent interviews you, plans the project, and proves every item done.</p>
-  <p class="lead-sub">Start a new project or bring one you&#39;ve begun. The agent asks you only what it cannot undo cheaply or what comes down to your taste, and shows you samples of anything you judge by eye. Then it works through the plan one item at a time and shows proof before it moves on. Any agent, in any new chat, picks up where the last one stopped.</p>
+  <p>Your agent interviews you, plans the project, and proves every item done.</p>
+</div>
 
-  <div class="buttons">
-    <a class="btn primary" href="claude://code/new?q=Install%20shotgun%20from%20https%3A%2F%2Fgithub.com%2Fadamalshoomary%2Fshotgun.">Open in the Claude app</a>
-    <a class="btn" href="claude-cli://open?q=Install%20shotgun%20from%20https%3A%2F%2Fgithub.com%2Fadamalshoomary%2Fshotgun.">Open in a terminal</a>
-  </div>
-  <p class="hint">Claude Code opens with the install line typed in. Press Enter to install shotgun.</p>
+<nav class="keys" aria-label="Install shotgun">
+  <a id="k-install" href="claude://code/new?q=Install%20shotgun%20from%20https%3A%2F%2Fgithub.com%2Fadamalshoomary%2Fshotgun.">Install in Claude Code</a>
+  <button id="k-copy" type="button">Copy the install line</button>
+  <a id="k-github" href="https://github.com/adamalshoomary/shotgun" target="_blank" rel="noopener">GitHub</a>
+  <button id="k-music" type="button" aria-pressed="false">Music</button>
+</nav>
+<p class="line">Install shotgun from https://github.com/adamalshoomary/shotgun.</p>
+<p class="sr" id="say" role="status" aria-live="polite"></p>
 
-  <section>
-    <p>If nothing opens, paste this line into Claude Code or Codex:</p>
-    <div class="copy">
-      <code id="line">Install shotgun from https://github.com/adamalshoomary/shotgun.</code>
-      <button id="copy" type="button">Copy</button>
-    </div>
-  </section>
-
-  <section>
-    <h2>Then</h2>
-    <p>Open a new chat in your project folder and run this command. The agent asks you about the project, then writes four files.</p>
-    <pre>/shotgun setup</pre>
-    <p>Start every later session with this command:</p>
-    <pre>/shotgun continue</pre>
-  </section>
-
-  <section>
-    <h2>Four files in your project</h2>
-    <pre class="tree">your-project/
-├── AGENTS.md             the rules every agent follows
-├── project-purpose.md    what you are building and for whom
-├── current-state.md      what works now, and what does not yet
-└── improvement-plan.md   the task queue</pre>
-  </section>
-
-  <p class="needs">You need Claude Code, Codex or another agent that reads Agent Skills. In Codex, type $shotgun.</p>
-  <footer><a href="https://github.com/adamalshoomary/shotgun">shotgun on GitHub</a> · MIT licence</footer>
-</main>
-<script>
-  document.getElementById("copy").addEventListener("click", async (e) => {
-    const text = document.getElementById("line").textContent;
-    try {
-      await navigator.clipboard.writeText(text);
-      e.target.textContent = "Copied";
-    } catch (err) {
-      const range = document.createRange();
-      range.selectNodeContents(document.getElementById("line"));
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-      e.target.textContent = /Mac/.test(navigator.platform) ? "Press Cmd+C" : "Press Ctrl+C";
-    }
-    setTimeout(() => { e.target.textContent = "Copy"; }, 2000);
-  });
-</script>
+<script type="module" src="drive/main.js"></script>
 </body>
 </html>
