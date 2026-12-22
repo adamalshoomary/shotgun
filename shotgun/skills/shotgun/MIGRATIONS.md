@@ -16,7 +16,7 @@ Then it applies the blocks below.
 
 ---
 
-## 7.1.0 (not released)
+## 7.1.0 (2026-12-22)
 
 Several chats can work on one queue at once, and a chat reads less of `done.md`. An agent
 starts an item without a separate go. The new text sits under headings that a project
