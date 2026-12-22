@@ -50,11 +50,11 @@
   html:not(.js) #k-copy { display: none; }
   .line { position: fixed; left: 0; right: 0; bottom: 9vh; z-index: 2; margin: 0; padding: 0 24px; text-align: center; font-size: 12px; letter-spacing: .03em; user-select: all; }
 
-  .boot .keys { animation: none; }
   .live .keys { position: static; display: block; padding: 0; opacity: 1; animation: none; }
   .live .keys a, .live .keys button { position: fixed; left: 0; top: 0; z-index: 3; display: block; border-radius: 6px; color: transparent; font-size: 1px; overflow: hidden; white-space: nowrap; user-select: none; will-change: transform; }
   .live .keys :focus-visible { outline: 2px solid var(--amber); outline-offset: 5px; }
   .js .line { display: none; }
+  .showline:not(.live) .line { display: block; }   /* the copy failed, so show the line to select by hand */
 
   /* No 3D on this browser, or no scripts: a plain page with the name, the line under it and the same links. */
   .fallback body { background: linear-gradient(#f9dfb6 0%, #fff3df 52%, #e3c078 52.2%, #cfa95a 100%); }
@@ -87,6 +87,24 @@
 <p class="line">Install shotgun from https://github.com/adamalshoomary/shotgun.</p>
 <p class="sr" id="say" role="status" aria-live="polite"></p>
 
-<script type="module" src="drive/main.js"></script>
+<script>
+  // Copy works on its own, so it still works while the drive loads and on a browser that cannot run it.
+  const copyKey = document.getElementById("k-copy"), installKey = document.getElementById("k-install");
+  async function copyLine(key, where) {
+    const line = document.querySelector(".line").textContent, name = key.dataset.name || (key.dataset.name = key.textContent);
+    let ok = true;
+    try { await navigator.clipboard.writeText(line); } catch (err) { ok = false; }
+    document.getElementById("say").textContent = ok ? "Copied. Paste it " + where + "." : "Copy failed. The line is: " + line;
+    key.textContent = !ok ? "Copy failed" : key === installKey ? "Copied for your computer" : "Copied";          // unseen while the drive runs, where the radio says it
+    clearTimeout(key.back); key.back = setTimeout(() => { key.textContent = name; }, 2400);
+    document.documentElement.classList.toggle("showline", !ok);
+    copyKey.dispatchEvent(new CustomEvent("copied", { detail: { ok, where } }));
+  }
+  copyKey.addEventListener("click", () => copyLine(copyKey, "in Claude Code or Codex"));
+  // Shotgun installs on a computer, and a phone without the Claude app answers the link with an error. So on a phone, Install copies the line.
+  if (/iPhone|iPad|Android/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))
+    installKey.addEventListener("click", (e) => { e.preventDefault(); copyLine(installKey, "on your computer"); });
+</script>
+<script type="module" src="drive/main.js" onerror="document.documentElement.classList.add('fallback')"></script>
 </body>
 </html>

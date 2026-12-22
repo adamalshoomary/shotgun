@@ -12,15 +12,20 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches || params.h
 const card = params.has("card");                              // ?card holds one frame still, for the link preview picture
 const rad = (d) => d * Math.PI / 180;
 
-function fail(err) { root.classList.remove("live", "boot"); root.classList.add("fallback"); if (err) console.error(err); }
+let dead = false;
+// Show the plain page. The drive can also stop midway, so take the links off the radio and stop drawing.
+function fail(err) {
+  dead = true; root.classList.remove("live"); root.classList.add("fallback");
+  for (const el of document.querySelectorAll(".keys a, .keys button")) el.removeAttribute("style");
+  if (err) console.error(err);
+}
 
 async function start() {
   if (params.has("plain")) return fail();                       // ?plain shows the page without the drive
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, depth: false, stencil: false, powerPreference: "high-performance" }); }
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, depth: false, stencil: false, powerPreference: "high-performance", failIfMajorPerformanceCaveat: true }); }   // a computer with no graphics chip gets the plain page
   catch (err) { return fail(err); }
   if (!renderer.capabilities.isWebGL2) return fail();
-  root.classList.add("boot");                                  // the drive is on its way: hold the plain buttons back
   renderer.setPixelRatio(1); renderer.autoClear = false;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); fail(); });
@@ -64,7 +69,6 @@ async function start() {
 
   // ---------------------------------------------------------------- the radio's keys are the page's real links
   const say = document.getElementById("say");
-  const LINE = "Install shotgun from https://github.com/adamalshoomary/shotgun.";
   const keys = ["install", "copy", "github", "music"].map((id) => ({ id, el: document.getElementById("k-" + id) }));
   for (const k of keys) {
     const on = (h) => () => cabin.radio.hover(k.id, h);
@@ -75,16 +79,12 @@ async function start() {
     for (const up of ["pointerup", "pointerleave", "pointercancel"]) k.el.addEventListener(up, () => cabin.radio.press(k.id, false));
     k.el.addEventListener("click", () => { sound.click(); cabin.radio.tap(k.id); });
   }
-  document.getElementById("k-install").addEventListener("click", () => {
+  document.getElementById("k-install").addEventListener("click", (e) => {
+    if (e.defaultPrevented) return;                             // on a phone, index.html copies the line instead
     cabin.radio.show("OPENING", "CLAUDE CODE. OR PRESS COPY");
     say.textContent = "Opening Claude Code. If nothing opens, copy the install line and paste it into Claude Code or Codex.";
   });
-  document.getElementById("k-copy").addEventListener("click", async () => {
-    let ok = true;
-    try { await navigator.clipboard.writeText(LINE); } catch (err) { ok = false; }
-    cabin.radio.show(ok ? "COPIED" : "COPY FAILED", ok ? "PASTE IT IN CLAUDE CODE OR CODEX" : "");
-    say.textContent = ok ? "Copied. Paste it into Claude Code or Codex." : "Copy failed. The line is: " + LINE;
-  });
+  document.getElementById("k-copy").addEventListener("copied", (e) => cabin.radio.show(e.detail.ok ? "COPIED" : "COPY FAILED", e.detail.ok ? ("PASTE IT " + e.detail.where).toUpperCase() : ""));   // index.html does the copying
   document.getElementById("k-github").addEventListener("click", () => cabin.radio.show("GITHUB"));
   document.getElementById("k-music").addEventListener("click", (e) => {
     const on = sound.toggle();
@@ -130,10 +130,11 @@ async function start() {
   }
 
   // ---------------------------------------------------------------- one frame
-  let last = performance.now(), t = card ? 7.3 : 0, frames = 0, slow = 0, fast = 0, locked = false, fade = 1, shown = false;
+  let last = performance.now(), t = card ? 7.3 : 0, frames = 0, slow = 0, fast = 0, slowSum = 0, slowFirst = 0, stuck = 0, capped = false, locked = false, fade = 1, shown = false;
   function frame(now) {
+    if (dead) return;
     const raw = (now - last) / 1000; last = now;
-    tick(card ? 0 : Math.min(.05, raw), raw);
+    try { tick(card ? 0 : Math.min(.05, raw), raw); } catch (err) { return fail(err); }
     requestAnimationFrame(frame);
   }
   function tick(dt, raw) {
@@ -159,12 +160,21 @@ async function start() {
     place();
     if (!shown && frames > 3) { shown = true; root.classList.add("live"); }
 
+    // Four frames in a row at under two a second: this computer cannot draw the drive, so show the plain page.
+    if (!card && frames > 4) { stuck = raw > .5 ? stuck + 1 : 0; if (stuck > 3) return fail("The drive is too slow here."); }
+
     // Draw less sharply on a slow machine, and more sharply on a fast one.
-    if (!card && frames > 40) {
-      if (raw > .0215 && raw < .12) slow++; else if (raw < .0175) fast++;       // a much slower frame comes from a hidden tab, so it is left out
-      if (slow > 45) { if (scale > .5) { scale = Math.max(.5, scale * .85); resize(); locked = scale < .99; } else post.setSamples(0); slow = fast = 0; }
-      else if (fast > 600 && !locked && scale < 1) { scale = Math.min(1, scale / .85); resize(); slow = fast = 0; }
-      if (slow + fast > 700) slow = fast = 0;
+    // A phone or a Mac saving its battery holds every page to 30 frames a second. Drawing less sharply gains nothing there, so go back to sharp and stay.
+    if (!card && frames > 40 && !capped) {
+      if (raw > .0215 && raw < .12) { slow++; slowSum += raw; } else if (raw < .0175) fast++;       // a much slower frame comes from a hidden tab, so it is left out
+      if (slow > 45) {
+        const mean = slowSum / slow; slowFirst = slowFirst || mean;
+        if (scale <= .5 && mean > slowFirst * .85 && mean < .036) { capped = true; scale = 1; resize(); }
+        else if (scale > .5) { scale = Math.max(.5, scale * .85); resize(); locked = scale < .99; } else post.setSamples(0);
+        slow = fast = slowSum = 0;
+      }
+      else if (fast > 600 && !locked && scale < 1) { scale = Math.min(1, scale / .85); resize(); slow = fast = slowSum = 0; }
+      if (slow + fast > 700) slow = fast = slowSum = 0;
     }
   }
 

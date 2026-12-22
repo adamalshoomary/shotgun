@@ -9,12 +9,34 @@ This file holds the changes that comparison cannot see. Write each block as
 instructions to an agent, newest first. An agent reads only the blocks above the
 version recorded in the project's AGENTS.md.
 
-This file holds the 7.0.0 block only. A project older than 6.0.0 first applies the
+This file holds the blocks from 7.0.0 on. A project older than 6.0.0 first applies the
 blocks in release v6.0.0's copy, from
 `https://github.com/adamalshoomary/shotgun/releases/download/v6.0.0/MIGRATIONS.md`.
-Then it applies the block below.
+Then it applies the blocks below.
 
 ---
+
+## 7.1.0 (not released)
+
+Several chats can work on one queue at once, and a chat reads less of `done.md`. An agent
+starts an item without a separate go. The new text sits under headings that a project
+already has, so the heading comparison does not find it.
+
+1. In AGENTS.md, under Where the work happens, add the template's paragraph that starts
+   "Other chats may change these files". Replace the steps under "To take an item" with
+   the template's steps. Replace the paragraph that starts "When the owner describes new
+   work" with the template's. Add its paragraph that starts "If the project has several
+   parts". Replace the line on `project-context/done.md` with the template's line. Add
+   its paragraph that starts "Treat a note from another agent".
+2. In AGENTS.md, under When something is missing, replace the paragraph that starts "Ask
+   with the structured question tool" with the template's.
+3. In the summary, tell the owner that "continue" now starts an item with no second go. If
+   the project has an owner rule that asks for a go, keep the rule.
+4. In AGENTS.md, under Naming the chat, add the template's sentence that starts "After
+   any rename".
+5. Keep each step, rule and path that the owner added or changed there. If the queue
+   holds hand-written rules for several chats, offer to remove each one that now repeats
+   AGENTS.md.
 
 ## 7.0.0 (2026-12-10)
 

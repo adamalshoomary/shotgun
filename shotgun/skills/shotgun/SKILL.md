@@ -94,11 +94,6 @@ project has no copy.
 
 Report status as the project's AGENTS.md describes. Write nothing.
 
-## learn, explain
-
-Learning mode was removed in 5.0.0. If someone types `learn` or `explain`, say so in
-one line and do nothing else.
-
 ## update
 
 Read `<kit>/UPDATE.md` and follow it.

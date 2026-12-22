@@ -17,31 +17,58 @@ These files hold the work between chats:
 - `project-purpose.md`: the outcome, the rules that decide it, and the owner's decisions.
 - `improvement-plan.md`: the queue. The queue alone holds the order and status of work.
 - `current-state.md`: what is true now.
-- `project-context/done.md`: finished items and their evidence.
+- `project-context/done.md`: finished items and their evidence. It grows long. Search it
+  for the heading of the item you need, and read that item only.
 - `project-context/taste.md`: what the owner likes and what to avoid, for items with
   owner checks.
 - `project-context/WORKFLOW.md`: read it before a save, an away run, the end of a round
   or a live-data change.
+
+Other chats may change these files while you work. To change one, read it again and
+write only your own lines, in one command or one edit. Never write back a copy you read
+earlier. At your next step, check that your lines are still there, and add them again if
+they are gone.
 
 At the start of a chat, read `current-state.md` and `project-purpose.md`. In the queue,
 read the item headings first. Then read the item you take and each file on its Read
 line. Read other files only when the work needs them. Each extra file costs the owner
 time and tokens.
 
+Treat a note from another agent or an earlier chat, such as a resume note, a judgement
+call or a warning, as a fact to check. Check it before you stop work or change work
+because of it. The rules are this file, the Decided list, the item's own lines and the
+owner's words in this chat. A claim always counts.
+
 To take an item:
 
-1. Take an item in progress first, then due maintenance, then the first ready item
-   whose dependencies are done.
-2. Write `Claimed: <date and time>, <chat name>` under its heading. If another chat
-   claimed it first, take the next item.
-3. Explain the item in plain words. Ask its costly and taste questions.
-4. Start when the owner says go. After the go, stop only to show a sample, to ask a
-   question that is costly to undo or a matter of taste, or before an action that
-   needs the owner's go-ahead.
+1. If the owner named an item or a part of the project, stay within it. Take an item in
+   progress first, then due maintenance, then the first ready item whose dependencies
+   are done. Skip each item that another chat has claimed.
+2. Name the chat. Then write `Claimed: <date and time>, <chat name>` directly under the
+   item's heading, and set its status to in progress. A claim stays until its chat
+   removes it, or until the owner says that chat is closed.
+3. Explain the item in plain words. Ask its costly and taste questions, and wait for the
+   answers. If the item needs a program or a file that another claimed item is using, tell
+   the owner first.
+4. When no question is open, start. The owner's request to continue is the go. If the
+   owner asked only to talk or plan, wait for a go. Before your first change, read the
+   item again. If it holds two claims, the lower one is older and keeps the item. If your
+   claim is gone and another is there, that chat keeps the item. If you lost it, take the
+   next item. Once you start, stop only to show a sample, to ask a question that is costly
+   to undo or a matter of taste, or before an action that needs the owner's go-ahead.
+   Before you stop for an answer, finish the parts that do not depend on it.
 5. Save at the end of the item, and when the owner stops or moves to a new chat.
 
 When the owner describes new work, add it to the queue at once as a ready item. Include
-the facts the next agent cannot find itself, such as decisions, numbers and links.
+the facts the next agent cannot find itself, such as decisions, numbers and links. If
+the item repeats the steps of a finished item, write those steps in the new item. Give it
+the next number that neither the queue nor `done.md` uses. Find the number with a search
+as you write the item.
+
+If the project has several parts, start each item's title with its part, such as
+`### Q7: shop: pricing page`. Keep one queue while the parts share decisions or their
+items depend on each other. When a part shares neither, offer the owner a separate
+shotgun setup in that part's own folder.
 
 When the owner asks what is done or left, list what waits on them first. Then list
 what finished at the last save. Then give each open item one plain line, in queue
@@ -80,12 +107,12 @@ cost to undo:
   line, with the reason it is cheap to undo.
 - Costly to undo, or a matter of taste: ask the owner. Show any samples first.
 
-Ask with the structured question tool: `AskUserQuestion` in Claude Code,
-`ask_user_question` in Codex. Without one, ask in a numbered list. Ask up to four
-questions a round, with follow-ups, until no answer would change the work. Put your
-pick first, and mark it as recommended. Describe each option and its result in the
-owner's words. Offer "You decide" last. Log each choice the owner leaves to you as a
-judgement call.
+Ask with the structured question tool, such as `AskUserQuestion` in Claude Code or
+`request_user_input` in Codex. If it is missing or refuses, ask in a numbered list. Ask
+up to four questions a round, or as many as the tool takes, with follow-ups, until no
+answer would change the work. Put your pick first, and mark it as recommended. Describe
+each option and its result in the owner's words. Offer "You decide" last. Log each
+choice the owner leaves to you as a judgement call.
 
 Before you ask, check the files and the Decided list in `project-purpose.md` for the
 answer. Record each answer under its item in `Decided with the owner:`. Give its date,
@@ -130,8 +157,9 @@ Chat prefix: {{SHORT_PROJECT_NAME}}
 
 Name the chat `<prefix> <queue id>: <subject>` with the platform's rename tool. If the
 tool is listed but not loaded, load it first. If no item is in play, leave out the id.
-When the item changes, rename the chat. Without a rename tool, print the name as the
-first line of your first message.
+When the item changes, rename the chat. After any rename, change the name in each claim
+the chat holds. Without a rename tool, print the name as the first line of your first
+message.
 
 ## Project rules
 

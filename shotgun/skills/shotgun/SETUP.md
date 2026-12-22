@@ -58,12 +58,11 @@ Adapt the five files in the kit's `templates/` directory, removing `.template`
 from the output names. Replace every placeholder with a verified fact, an explicit
 unknown, or an actionable question. Keep rules independent of a particular model
 or platform; add only the actual project's technical constraints and real commands.
-Take nothing from the kit except `templates/` and the supporting documents named
-below. The maintainer's own copy of the shotgun source also holds an `AGENTS.md`,
-`current-state.md`, `project-purpose.md` and `improvement-plan.md` at its root.
-Those record the work of maintaining shotgun, and nothing in them belongs to the
-target. A target project starts its four files from the
-templates, filled in with facts you verified in the target.
+Start the target's four files from the templates alone, and fill them with facts you
+verified in the target. Copy nothing from another project's handoff files, including
+the ones at the root of shotgun's own source folder. If the target already holds
+handoff files that describe a different project, tell the owner. Ask before you replace
+them.
 
 In AGENTS.md, write the outcome in one or two sentences under What the project is for.
 Under Where the work happens, spend most of the words on what an agent cannot see for
@@ -134,7 +133,9 @@ to reduce the queue.
 ## Before delivery
 
 Check links, placeholders and authority conflicts. Verify the workflow link and the
-live-data checkpoint rule. Simulate partial and blocked task handoffs. Explain the folder, the first task and how to continue with another agent.
+live-data checkpoint rule. Read the files as a new chat would. Check that they are enough
+to start the first item. Check the size of AGENTS.md as step 10 of the kit's `UPDATE.md`
+describes.
 
 Keep the setup summary short: the folder, the first task and how to continue with
 another agent.

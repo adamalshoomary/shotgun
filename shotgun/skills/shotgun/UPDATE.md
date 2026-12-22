@@ -86,7 +86,12 @@ installed on this machine, then the project.
 9. On "Apply all", apply every change. On "Go through each change", ask once for each
    change in the separate list, then apply the rest. A migration block that says to ask
    for each change is satisfied by this summary.
-10. Set the version line to the version in `<kit>/VERSION`. Report the result in one
+10. Count the bytes of AGENTS.md with `wc -c AGENTS.md`. Some tools cut the file at
+    24,000 bytes, and the owner's rules sit at its end. Above 20,000 bytes, tell the
+    owner the size. Offer to move long facts and steps into a file in
+    `project-context/`, with one line in AGENTS.md that says when to read it. Keep each
+    owner rule in AGENTS.md.
+11. Set the version line to the version in `<kit>/VERSION`. Report the result in one
     sentence.
 
 Never delete owner text that the summary did not show. Never reorder a queue. A `learning/` directory left

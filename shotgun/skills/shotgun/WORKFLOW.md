@@ -14,18 +14,20 @@ asks for a save.
 2. Under an unfinished item, replace the resume note. Give the next action, judgement
    calls, dead ends, changed files, checks with their exact commands, anything waiting
    on the owner, and residue such as a running process.
-3. In a git project, take the changed files from `git status --short`. Without git,
-   list the files you wrote.
+3. In a git project, take the changed files from `git status --short`. Leave out files
+   that another chat changed. Without git, list the files you wrote.
 4. Mark an item done or rejected only when its evidence exists. Add the date to its
    status, such as `[done 2026-10-26]`. Copy each lasting decision to the Decided list
-   in `project-purpose.md`. Then append the whole block to the end of
+   in `project-purpose.md`. If an open item needs a fact or a step from this item, copy
+   it into the open item. Then append the whole block to the end of
    `project-context/done.md`. Create the file with the heading `# Done items` if it
    does not exist. Do not rewrite or shorten `done.md`, so its earlier evidence
-   survives. A deferred item stays in the queue.
+   survives. Then remove the block from the queue. A deferred item stays in the queue.
 5. When the owner's new decision replaces an older one, move the older line to the end
    of `project-context/done.md`. Name the decision that replaced it.
-6. Rewrite `current-state.md` as present facts. Delete a fact that stopped being true
-   once its evidence sits under its item.
+6. Update `current-state.md` with present facts. Change only the facts that your work
+   changed. Delete a fact that your work made untrue once its evidence sits under its
+   item. Leave every other line as it is.
 7. If the chat is ending, remove your claim.
 8. End with one line that names the item and the step where a new chat starts, such
    as "Saved. A new chat continues from Q7, step 3."
@@ -78,6 +80,8 @@ A round is the work that the queue, current-state.md and `project-context/done.m
 describe, such as one assessment. To finish a round, move it into one archive file.
 Recommend finish when you judge a round finished, such as after the owner submits a
 unit's last assessment.
+
+If another chat has claimed an item, ask the owner to save and end that chat first.
 
 Before you change any file, ask the owner in one round:
 
